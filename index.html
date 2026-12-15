@@ -10,7 +10,6 @@
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:#f1f3f6;padding-bottom:80px}
 .header{background:#1a3a2f;color:#fff;padding:12px 10px;text-align:center;position:sticky;top:0;z-index:10}
-.header img{width:150px;border-radius:10px;display:block;margin:0 auto 6px;background:#fff;padding:4px}
 .header h2{margin:0;font-size:17px}.header p{margin:6px 0 0;font-size:12px;line-height:1.6}
 .sync{padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block;margin-top:6px}
 .sync-on{background:#dcfce7;color:#166534}.sync-off{background:#fee2e2;color:#991b1b}
@@ -18,7 +17,7 @@ body{margin:0;background:#f1f3f6;padding-bottom:80px}
 label{font-size:13px;font-weight:700;display:block;margin-top:10px}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin-top:5px;font-size:14px}
 .btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
-.btn-blue{background:#0b3d91;color:#fff}.btn-green{background:#0a9d5c;color:#fff}.btn-orange{background:#ff7a00;color:#fff}.btn-red{background:#e11d48;color:#fff}.btn-gray{background:#e5e7eb}
+.btn-blue{background:#0b3d91;color:#fff}.btn-green{background:#0a9d5c;color:#fff}.btn-orange{background:#ff7a00;color:#fff}.btn-red{background:#e11d48;color:#fff}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .badge{display:inline-block;background:#eef2ff;color:#0b3d91;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
 .badge-green{background:#dcfce7;color:#166534}.badge-red2{background:#fee2e2;color:#991b1b}.badge-gold{background:#fef3c7;color:#92400e}.badge-blue2{background:#dbeafe;color:#1e40af}
@@ -27,68 +26,55 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radiu
 .actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.actions button{flex:1;min-width:70px;padding:8px;border-radius:8px;border:1px solid #ddd;background:#fff;font-weight:700;font-size:13px}
 .hidden{display:none}
 .footer{background:#1a3a2f;color:#fff;text-align:center;padding:14px 10px;font-size:13px;line-height:1.7;margin:10px;border-radius:12px}
-.footer img{width:120px;border-radius:8px;display:block;margin:0 auto 8px;background:#fff;padding:4px}
-.login-logo{width:180px;border-radius:12px;display:block;margin:0 auto 10px}
 .total-box{display:flex;gap:8px;margin-top:10px}.total-box div{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:800}
 .t-in{background:#dcfce7;color:#166534}.t-out{background:#fee2e2;color:#991b1b}.t-bal{background:#eef2ff;color:#0b3d91}
-@media print{body{background:#fff;padding:0}.no-print{display:none!important}.print-area{display:block!important}}
 </style>
 </head>
 <body>
-<div class="header no-print"><img src="logo.jpg"><h2>شركة زهرة أسوان للشحن والتخليص الجمركي</h2><p id="userInfo">نظام الحسابات المربوط - منفصل عن المنفستو<br>فيصل - المطبعة - جوار أسواق العثيم | 01156556777 / 01020284202</p><div id="syncStatus" class="sync sync-off">🔴 جاري الربط...</div></div>
-
+<div class="header"><h2>شركة زهرة أسوان للشحن والتخليص الجمركي</h2><p>نظام الحسابات المربوط - منفصل عن المنفستو<br>فيصل - المطبعة - جوار أسواق العثيم | 01156556777 / 01020284202</p><div id="syncStatus" class="sync sync-off">🔴 جاري الربط...</div></div>
 <div id="loginPage" class="card" style="max-width:400px;margin:20px auto;text-align:center">
-<img src="logo.jpg" class="login-logo"><h3>نظام الحسابات المربوط</h3><p style="font-size:12px;color:#666">المحاسب يكتب - الكل يشوف فوراً<br>وارد / صادر - جنيه مصري / جنيه سوداني</p>
+<h3>نظام الحسابات المربوط</h3><p style="font-size:12px;color:#666">المحاسب يكتب - الكل يشوف فوراً</p>
 <label style="text-align:right">الوظيفة</label>
 <select id="role"><option value="المدير العام">المدير العام</option><option value="المدير المالي">المدير المالي</option><option value="الحسابات">الحسابات</option><option value="موظف حسابات 1">موظف حسابات 1</option><option value="موظف حسابات 2">موظف حسابات 2</option><option value="موظف حسابات 3">موظف حسابات 3</option></select>
 <label style="text-align:right">كلمة السر</label><input id="pass" type="password" placeholder="عام 1234 - مالي 5555 - حسابات 6666 - موظف 1:1111 - 2:2222 - 3:3333">
 <button class="btn btn-blue" onclick="login()">دخول</button></div>
-
 <div id="mainPage" class="hidden">
-<div class="card no-print">
+<div class="card">
 <div style="text-align:center"><span class="badge" id="showRole"></span> <span class="badge" id="countBadge">0 عملية</span></div>
-<div class="total-box">
-<div class="t-in">وارد مصري<br><span id="inEGP">0</span></div>
-<div class="t-out">صادر مصري<br><span id="outEGP">0</span></div>
-</div>
-<div class="total-box">
-<div class="t-in">وارد سوداني<br><span id="inSDG">0</span></div>
-<div class="t-out">صادر سوداني<br><span id="outSDG">0</span></div>
-</div>
+<div class="total-box"><div class="t-in">وارد مصري<br><span id="inEGP">0</span></div><div class="t-out">صادر مصري<br><span id="outEGP">0</span></div></div>
+<div class="total-box"><div class="t-in">وارد سوداني<br><span id="inSDG">0</span></div><div class="t-out">صادر سوداني<br><span id="outSDG">0</span></div></div>
 <div class="total-box"><div class="t-bal">صافي مصري: <span id="balEGP">0</span> | صافي سوداني: <span id="balSDG">0</span></div></div>
-<label>🔍 بحث - أي كلمة، بيان، رقم منفستو</label><input id="search" oninput="render()" placeholder="اكتب أي حاجة...">
+<label>🔍 بحث - أي كلمة</label><input id="search" oninput="render()" placeholder="اكتب أي حاجة...">
 <div class="row"><div><label>فلتر النوع</label><select id="filterType" onchange="render()"><option value="">الكل</option><option value="وارد">وارد فقط</option><option value="صادر">صادر فقط</option></select></div><div><label>فلتر العملة</label><select id="filterCurr" onchange="render()"><option value="">الكل</option><option value="جنيه مصري">جنيه مصري</option><option value="جنيه سوداني">جنيه سوداني</option></select></div></div>
 <button class="btn btn-orange" onclick="printAll()">🖨️ طباعة كشف الحساب PDF</button>
 </div>
-
-<div class="card no-print" id="formCard">
-<h3 id="formTitle" style="margin:0">➕ إضافة عملية جديدة - تظهر للكل فوراً</h3>
+<div class="card" id="formCard">
+<h3 id="formTitle" style="margin:0">➕ إضافة عملية - تظهر للكل فوراً</h3>
 <label>التاريخ</label><input id="opDate" type="date">
 <label>النوع *</label><select id="opType"><option value="وارد">🟢 وارد - دخل</option><option value="صادر">🔴 صادر - خرج</option></select>
 <label>العملة *</label><select id="currency"><option value="جنيه مصري">جنيه مصري EGP</option><option value="جنيه سوداني">جنيه سوداني SDG</option></select>
 <label>المبلغ *</label><input id="amount" type="number" placeholder="اكتب المبلغ...">
 <label>البيان * - أي كلام يتكتب هنا يظهر للكل</label><textarea id="desc" rows="2" placeholder="مثال: شحن منفستو 120 - عميل محمد..."></textarea>
-<label>رقم المنفستو للمرجعية (اختياري - مش ربط)</label><input id="manifestRef" type="number" placeholder="مثال: 120 - لو العملية تبع شحنة">
-<label>اسم العميل (اختياري)</label><input id="clientName" placeholder="اسم العميل">
+<label>رقم المنفستو للمرجعية</label><input id="manifestRef" type="number" placeholder="مثال: 120">
+<label>اسم العميل</label><input id="clientName" placeholder="اسم العميل">
 <button class="btn btn-green" id="saveBtn" onclick="save()">💾 حفظ - يظهر للمدير العام والمالي فوراً</button>
 </div>
-
-<div class="card"><h3 style="margin:0" class="no-print">📋 عمليات الحسابات - مربوطة</h3><div id="list"></div></div>
-<div class="footer no-print"><img src="logo.jpg"><b>شركة زهرة أسوان للشحن والتخليص الجمركي</b><br>فيصل - المطبعة - جوار أسواق العثيم<br>📞 01156556777 / 01020284202</div>
-<div class="card no-print" style="text-align:center"><button class="btn btn-red" onclick="logout()">خروج</button></div>
+<div class="card"><h3 style="margin:0">📋 عمليات الحسابات - مربوطة</h3><div id="list"></div></div>
+<div class="footer"><b>شركة زهرة أسوان للشحن والتخليص الجمركي</b><br>فيصل - المطبعة - جوار أسواق العثيم<br>📞 01156556777 / 01020284202</div>
+<div class="card" style="text-align:center"><button class="btn btn-red" onclick="logout()">خروج</button></div>
 </div>
 <div id="printArea" class="hidden"></div>
-
 <script>
-// ===== الربط السحابي - نفس مشروع زهرة أسوان، بس مكان تاني منفصل عن المنفستو =====
+// ===== الربط الحقيقي - مشروع zahrt-aswan =====
 const firebaseConfig = {
-  apiKey: "AIzaSyDqZahraAswanDemoKey1234567890",
-  authDomain: "zahra-aswan-manifest.firebaseapp.com",
-  databaseURL: "https://zahra-aswan-manifest-default-rtdb.firebaseio.com",
-  projectId: "zahra-aswan-manifest",
-  storageBucket: "zahra-aswan-manifest.appspot.com",
-  messagingSenderId: "123456789012",
-  appId: "1:123456789012:web:zahraaswanmanifest"
+  apiKey: "AIzaSyC-SNdWBe4RMM5GOyq_mEDAqAbTMpLeOog",
+  authDomain: "zahrt-aswan.firebaseapp.com",
+  databaseURL: "https://zahrt-aswan-default-rtdb.firebaseio.com",
+  projectId: "zahrt-aswan",
+  storageBucket: "zahrt-aswan.firebasestorage.app",
+  messagingSenderId: "968175797450",
+  appId: "1:968175797450:web:3638865d90ddbe9b846033",
+  measurementId: "G-ND9D8P2VKB"
 };
 let db=null, firebaseReady=false;
 try{
@@ -97,65 +83,26 @@ try{
   firebaseReady=true;
   document.getElementById('syncStatus').innerText='🟢 مربوط - أي عملية تظهر للكل فوراً';
   document.getElementById('syncStatus').className='sync sync-on';
-  // الحسابات في مكان منفصل: zahra_accounts - مش zahra_manifest
   db.ref('zahra_accounts').on('value', snap=>{
     let val=snap.val();
     data=val?Object.values(val):[];
     localStorage.setItem('zahra_accounts_final',JSON.stringify(data));
     if(!document.getElementById('mainPage').classList.contains('hidden')) render();
   });
-}catch(e){ document.getElementById('syncStatus').innerText='🟡 وضع بدون نت - هيتحفظ في الجهاز بس'; }
-
+}catch(e){ document.getElementById('syncStatus').innerText='🟡 خطأ في الربط'; }
 let data=JSON.parse(localStorage.getItem('zahra_accounts_final')||'[]');
 let editId=null, role='';
 let passwords={'المدير العام':'1234','المدير المالي':'5555','الحسابات':'6666','موظف حسابات 1':'1111','موظف حسابات 2':'2222','موظف حسابات 3':'3333'};
 function login(){let r=document.getElementById('role').value;let p=document.getElementById('pass').value;if(p!==passwords[r]){alert('كلمة السر غلط');return;}role=r;document.getElementById('loginPage').classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');document.getElementById('showRole').innerText='👤 '+role;document.getElementById('opDate').value=new Date().toISOString().slice(0,10);render();}
 function logout(){location.reload();}
-function syncToCloud(){
-  localStorage.setItem('zahra_accounts_final',JSON.stringify(data));
-  if(!firebaseReady) return;
-  let obj={}; data.forEach(d=>{ obj[d.id]=d; });
-  db.ref('zahra_accounts').set(obj);
-}
-function save(){
-let amount=parseFloat(document.getElementById('amount').value);
-let desc=document.getElementById('desc').value.trim();
-if(!amount||!desc){alert('اكتب المبلغ والبيان');return;}
-let obj={id:editId||Date.now(),opDate:document.getElementById('opDate').value||new Date().toISOString().slice(0,10),opType:document.getElementById('opType').value,currency:document.getElementById('currency').value,amount:amount,desc:desc,manifestRef:document.getElementById('manifestRef').value.trim(),clientName:document.getElementById('clientName').value.trim(),date:new Date().toLocaleString('ar-EG'),by:role,serial:0};
-// رقم تسلسلي تلقائي
-if(editId){let old=data.find(d=>d.id===editId);obj.serial=old.serial;data=data.map(d=>d.id===editId?obj:d);editId=null;document.getElementById('formTitle').innerText='➕ إضافة عملية جديدة - تظهر للكل فوراً';document.getElementById('saveBtn').innerText='💾 حفظ - يظهر للمدير العام والمالي فوراً';}
-else{obj.serial=data.length+1;data.unshift(obj);}
-syncToCloud();render();alert('تم الحفظ ✅ وظهر عند المدير العام والمالي فوراً');
-document.getElementById('amount').value='';document.getElementById('desc').value='';document.getElementById('manifestRef').value='';document.getElementById('clientName').value='';
-}
-function render(){
-let q=(document.getElementById('search').value||'').toLowerCase();
-let ft=document.getElementById('filterType').value;let fc=document.getElementById('filterCurr').value;
-let filtered=data.filter(d=>{let txt=(d.desc+' '+d.clientName+' '+d.manifestRef+' '+d.currency+' '+d.opType).toLowerCase();let ok=txt.includes(q);if(ft&&d.opType!==ft)ok=false;if(fc&&d.currency!==fc)ok=false;return ok;});
-document.getElementById('countBadge').innerText=filtered.length+' عملية';
-let inE=data.filter(d=>d.opType==='وارد'&&d.currency==='جنيه مصري').reduce((s,d)=>s+d.amount,0);
-let outE=data.filter(d=>d.opType==='صادر'&&d.currency==='جنيه مصري').reduce((s,d)=>s+d.amount,0);
-let inS=data.filter(d=>d.opType==='وارد'&&d.currency==='جنيه سوداني').reduce((s,d)=>s+d.amount,0);
-let outS=data.filter(d=>d.opType==='صادر'&&d.currency==='جنيه سوداني').reduce((s,d)=>s+d.amount,0);
-document.getElementById('inEGP').innerText=inE.toLocaleString();
-document.getElementById('outEGP').innerText=outE.toLocaleString();
-document.getElementById('inSDG').innerText=inS.toLocaleString();
-document.getElementById('outSDG').innerText=outS.toLocaleString();
-document.getElementById('balEGP').innerText=(inE-outE).toLocaleString();
-document.getElementById('balSDG').innerText=(inS-outS).toLocaleString();
-let html='';if(!filtered.length)html='<p style="text-align:center;color:#888;padding:20px">لا توجد عمليات - المحاسب لسه مكتبش حاجة</p>';
-filtered.forEach((d,i)=>{
-let badge=d.opType==='وارد'?'<span class="badge badge-green">🟢 وارد</span>':'<span class="badge badge-red2">🔴 صادر</span>';
-let currBadge=d.currency==='جنيه مصري'?'<span class="badge badge-gold">جنيه مصري</span>':'<span class="badge badge-blue2">جنيه سوداني</span>';
-html+=`<div class="item">${badge} ${currBadge} <span class="badge">#${d.serial||i+1}</span><br><b>💰 ${d.amount.toLocaleString()} - ${d.currency}</b><small>📝 ${d.desc}</small><small>👤 عميل: ${d.clientName||'-'} | منفستو مرجعي: ${d.manifestRef||'-'}</small><small>📅 ${d.opDate} | ${d.date} | بواسطة: ${d.by}</small><div class="actions no-print"><button onclick="printOne(${d.id})">🖨️ طباعة</button><button onclick="editOne(${d.id})">✏️ تعديل</button><button onclick="delOne(${d.id})" style="color:red">🗑️ حذف</button></div></div>`;
-});
-document.getElementById('list').innerHTML=html;
-}
-function editOne(id){let d=data.find(x=>x.id===id);editId=id;document.getElementById('opDate').value=d.opDate;document.getElementById('opType').value=d.opType;document.getElementById('currency').value=d.currency;document.getElementById('amount').value=d.amount;document.getElementById('desc').value=d.desc;document.getElementById('manifestRef').value=d.manifestRef;document.getElementById('clientName').value=d.clientName;document.getElementById('formTitle').innerText='✏️ تعديل عملية #'+d.serial;document.getElementById('saveBtn').innerText='💾 حفظ التعديل - يظهر للكل فوراً';window.scrollTo({top:0,behavior:'smooth'});}
-function delOne(id){if(role==='موظف حسابات 1'||role==='موظف حسابات 2'||role==='موظف حسابات 3'){alert('الموظف لا يحذف، فقط المدير العام والمالي');return;}if(!confirm('تحذف؟'))return;data=data.filter(d=>d.id!==id);syncToCloud();render();}
-function printOne(id){let d=data.find(x=>x.id===id);showPrint(buildPrint([d],'إيصال عملية واحدة'));}
-function printAll(){showPrint(buildPrint(data,'كشف الحساب الكامل - '+data.length+' عملية'));}
-function buildPrint(list,title){let rows=list.map(d=>`<tr><td>${d.serial}</td><td>${d.opDate}</td><td>${d.opType}</td><td>${d.currency}</td><td>${d.amount.toLocaleString()}</td><td>${d.desc}</td><td>${d.clientName||'-'}</td><td>${d.manifestRef||'-'}</td></tr>`).join('');return `<div style="padding:15px;font-family:Tahoma;direction:rtl"><div style="text-align:center"><img src="logo.jpg" style="width:140px"><h2>شركة زهرة أسوان للشحن والتخليص الجمركي</h2><p>فيصل - المطبعة - جوار أسواق العثيم | 01156556777 / 01020284202</p><h3>${title}</h3></div><table border="1" style="width:100%;border-collapse:collapse;font-size:12px" cellpadding="6"><tr><th>#</th><th>التاريخ</th><th>وارد/صادر</th><th>العملة</th><th>المبلغ</th><th>البيان</th><th>العميل</th><th>منفستو</th></tr>${rows}</table><div style="display:flex;justify-content:space-between;margin-top:40px"><div>المدير العام<br><br>....</div><div>المدير المالي<br><br>....</div><div>المحاسب<br><br>....</div></div></div>`;}
+function syncToCloud(){ localStorage.setItem('zahra_accounts_final',JSON.stringify(data)); if(!firebaseReady) return; let obj={}; data.forEach(d=>{ obj[d.id]=d; }); db.ref('zahra_accounts').set(obj); }
+function save(){ let amount=parseFloat(document.getElementById('amount').value); let desc=document.getElementById('desc').value.trim(); if(!amount||!desc){alert('اكتب المبلغ والبيان');return;} let obj={id:editId||Date.now(),opDate:document.getElementById('opDate').value||new Date().toISOString().slice(0,10),opType:document.getElementById('opType').value,currency:document.getElementById('currency').value,amount:amount,desc:desc,manifestRef:document.getElementById('manifestRef').value.trim(),clientName:document.getElementById('clientName').value.trim(),date:new Date().toLocaleString('ar-EG'),by:role,serial:0}; if(editId){let old=data.find(d=>d.id===editId);obj.serial=old.serial;data=data.map(d=>d.id===editId?obj:d);editId=null;}else{obj.serial=data.length+1;data.unshift(obj);} syncToCloud();render();alert('تم الحفظ ✅ وظهر عند الكل فوراً'); document.getElementById('amount').value='';document.getElementById('desc').value='';document.getElementById('manifestRef').value='';document.getElementById('clientName').value=''; }
+function render(){ let q=(document.getElementById('search').value||'').toLowerCase(); let ft=document.getElementById('filterType').value;let fc=document.getElementById('filterCurr').value; let filtered=data.filter(d=>{let txt=(d.desc+' '+d.clientName+' '+d.manifestRef+' '+d.currency+' '+d.opType).toLowerCase();let ok=txt.includes(q);if(ft&&d.opType!==ft)ok=false;if(fc&&d.currency!==fc)ok=false;return ok;}); document.getElementById('countBadge').innerText=filtered.length+' عملية'; let inE=data.filter(d=>d.opType==='وارد'&&d.currency==='جنيه مصري').reduce((s,d)=>s+d.amount,0); let outE=data.filter(d=>d.opType==='صادر'&&d.currency==='جنيه مصري').reduce((s,d)=>s+d.amount,0); let inS=data.filter(d=>d.opType==='وارد'&&d.currency==='جنيه سوداني').reduce((s,d)=>s+d.amount,0); let outS=data.filter(d=>d.opType==='صادر'&&d.currency==='جنيه سوداني').reduce((s,d)=>s+d.amount,0); document.getElementById('inEGP').innerText=inE.toLocaleString(); document.getElementById('outEGP').innerText=outE.toLocaleString(); document.getElementById('inSDG').innerText=inS.toLocaleString(); document.getElementById('outSDG').innerText=outS.toLocaleString(); document.getElementById('balEGP').innerText=(inE-outE).toLocaleString(); document.getElementById('balSDG').innerText=(inS-outS).toLocaleString(); let html='';if(!filtered.length)html='<p style="text-align:center;color:#888;padding:20px">لا توجد عمليات - المحاسب لسه مكتبش حاجة</p>'; filtered.forEach((d,i)=>{ let badge=d.opType==='وارد'?'<span class="badge badge-green">🟢 وارد</span>':'<span class="badge badge-red2">🔴 صادر</span>'; let currBadge=d.currency==='جنيه مصري'?'<span class="badge badge-gold">جنيه مصري</span>':'<span class="badge badge-blue2">جنيه سوداني</span>'; html+=`<div class="item">${badge} ${currBadge} <span class="badge">#${d.serial||i+1}</span><br><b>💰 ${d.amount.toLocaleString()} - ${d.currency}</b><small>📝 ${d.desc}</small><small>👤 ${d.clientName||'-'} | منفستو: ${d.manifestRef||'-'}</small><small>📅 ${d.opDate} | ${d.date} | بواسطة: ${d.by}</small><div class="actions"><button onclick="printOne(${d.id})">🖨️ طباعة</button><button onclick="editOne(${d.id})">✏️ تعديل</button><button onclick="delOne(${d.id})" style="color:red">🗑️ حذف</button></div></div>`; }); document.getElementById('list').innerHTML=html; }
+function editOne(id){let d=data.find(x=>x.id===id);editId=id;document.getElementById('opDate').value=d.opDate;document.getElementById('opType').value=d.opType;document.getElementById('currency').value=d.currency;document.getElementById('amount').value=d.amount;document.getElementById('desc').value=d.desc;document.getElementById('manifestRef').value=d.manifestRef;document.getElementById('clientName').value=d.clientName;window.scrollTo({top:0,behavior:'smooth'});}
+function delOne(id){if(!confirm('تحذف؟'))return;data=data.filter(d=>d.id!==id);syncToCloud();render();}
+function printOne(id){let d=data.find(x=>x.id===id);showPrint(buildPrint([d],'إيصال عملية'));}
+function printAll(){showPrint(buildPrint(data,'كشف الحساب - '+data.length+' عملية'));}
+function buildPrint(list,title){let rows=list.map(d=>`<tr><td>${d.serial}</td><td>${d.opDate}</td><td>${d.opType}</td><td>${d.currency}</td><td>${d.amount.toLocaleString()}</td><td>${d.desc}</td><td>${d.clientName||'-'}</td></tr>`).join('');return `<div style="padding:15px;font-family:Tahoma;direction:rtl"><div style="text-align:center"><h2>شركة زهرة أسوان</h2><p>فيصل - المطبعة - جوار أسواق العثيم | 01156556777 / 01020284202</p><h3>${title}</h3></div><table border="1" style="width:100%;border-collapse:collapse;font-size:12px" cellpadding="6"><tr><th>#</th><th>التاريخ</th><th>النوع</th><th>العملة</th><th>المبلغ</th><th>البيان</th><th>العميل</th></tr>${rows}</table></div>`;}
 function showPrint(html){let el=document.getElementById('printArea');el.innerHTML=html;el.classList.remove('hidden');document.getElementById('mainPage').classList.add('hidden');setTimeout(()=>{window.print();setTimeout(()=>{el.classList.add('hidden');document.getElementById('mainPage').classList.remove('hidden');},500);},300);}
 render();
 </script>
